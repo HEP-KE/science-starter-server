@@ -16,3 +16,5 @@ checkpoint.db
 data/
 .DS_Store
 *.part
+*.pyc
+output/
