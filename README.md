@@ -1,7 +1,7 @@
 # Science MCP Server Starter
 
-[![CI](https://github.com/HEP-KE/science-mcp-server-starter/actions/workflows/ci.yml/badge.svg)](https://github.com/HEP-KE/science-mcp-server-starter/actions/workflows/ci.yml)
-`tutorial`  ·  part of the [HEP-KE MCP server library](https://hep-ke.github.io/hep-mcp-servers/)
+[![CI](https://github.com/HEP-KE/science-starter-server/actions/workflows/ci.yml/badge.svg)](https://github.com/HEP-KE/science-starter-server/actions/workflows/ci.yml)
+`tutorial`  ·  part of the [HEP-KE MCP server library](https://hep-ke.github.io/hep-servers/)
 
 Minimal starter code for wrapping science functions as MCP tools. It is the
 smallest complete instance of the HEP-KE MCP server standard: copy it to start
@@ -160,7 +160,7 @@ Tools pass data to each other as file paths: `plot_points` takes the CSV that
 ## Install and run
 
 ```bash
-git clone https://github.com/HEP-KE/science-mcp-server-starter.git && cd science-mcp-server-starter
+git clone https://github.com/HEP-KE/science-starter-server.git && cd science-starter-server
 uv sync                                  # creates this server's own .venv from uv.lock
 ./run_server.sh                          # stdio (what agent clients launch)
 ./run_server.sh --transport streamable-http --port 8000   # URL endpoint at http://127.0.0.1:8000/mcp
@@ -178,7 +178,7 @@ the command and arguments to launch. Claude Code picks up `.mcp.json` from the
 repo directory automatically, or:
 
 ```bash
-claude mcp add demo -- /path/to/science-mcp-server-starter/run_server.sh
+claude mcp add demo -- /path/to/science-starter-server/run_server.sh
 ```
 
 A generic client config:
@@ -187,7 +187,7 @@ A generic client config:
 {
   "demo": {
     "transport": "stdio",
-    "command": "/path/to/science-mcp-server-starter/run_server.sh",
+    "command": "/path/to/science-starter-server/run_server.sh",
     "args": ["--transport", "stdio"]
   }
 }
@@ -207,7 +207,7 @@ http://127.0.0.1:8000/mcp
 ```
 
 Claude Desktop, Codex, ChatGPT, Antigravity and hep-genesis-agent: see
-[the library site](https://hep-ke.github.io/hep-mcp-servers/#connect).
+[the library site](https://hep-ke.github.io/hep-servers/#connect).
 
 `demo-notebooks/demo_remote_database_search_mcp.ipynb` is a self-contained
 walk-through of MCP tool design (a read-only remote-database search server)
@@ -217,7 +217,7 @@ driven from LangGraph and Archi.
 
 This starter has `hpc = false`. When a tool becomes heavy enough to run on
 ALCF / NERSC, follow the "HPC dispatch" section of `_standard/STANDARD.md` in
-the MCPs_servers library (reference implementation: `sn-mcp-server`):
+the MCPs_servers library (reference implementation: `supernova-data-server`):
 
 1. Set `hpc = true` in `[tool.mcp-server]` and append `"mcp_server.dispatch"`
    last to `tool_modules`.

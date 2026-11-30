@@ -1576,7 +1576,7 @@ wheels = [
 ]
 
 [[package]]
-name = "science-mcp-server-starter"
+name = "science-starter-server"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
