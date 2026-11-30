@@ -15,3 +15,6 @@ checkpoint.db
 *.sqlite
 data/
 .DS_Store
+*.part
+*.pyc
+output/

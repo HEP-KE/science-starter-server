@@ -3,24 +3,48 @@ requires = ["setuptools>=69", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "science-mcp-server-starter"
+name = "science-starter-server"
 version = "0.1.0"
-description = "Minimal MCP server starter that exposes science package functions as tools."
+description = "Minimal MCP server starter that exposes science package functions as tools (HEP-KE MCP server standard tutorial)."
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.11"
 dependencies = [
     "mcp[cli]>=1.27,<2",
-    "matplotlib>=3.8",
     "pydantic>=2,<3",
+    "matplotlib>=3.8",
 ]
 
+[project.optional-dependencies]
+dev = ["pytest", "anyio", "ruff"]
+
+# HEP-KE MCP server standard (see README "Add HPC dispatch later")
 [tool.mcp-server]
-tool_modules = ["science_demo"]
+name = "Science MCP Server"
+skill_prefix = "demo"            # list_demo_skills, load_demo_skill
+port = 8000                      # streamable-http default
+hpc = false
+tags = ["tutorial"]
+instructions_file = "mcp_server/INSTRUCTIONS.md"
+tool_modules = [
+    "tools.meta",                # generic: skills discovery (keep first)
+    "tools.demo",                # your science tools: one module per tool family
+]
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["mcp_server*", "science_demo*"]
+include = ["mcp_server*", "tools*"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
+markers = [
+    "network: needs internet (deselect with -m 'not network')",
+    "slow: takes more than ~30 s (deselect with -m 'not slow')",
+]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B"]
+ignore = ["E501", "B008"]
