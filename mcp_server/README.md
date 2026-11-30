@@ -1,57 +1,24 @@
-# MCP Server Wrapper
+# mcp_server/ - generic wrapper (do not edit per server)
 
-Copy this directory into the root of a science repo.
-
-1. Export MCP tools from the science package `__init__.py`.
-
-```python
-from .science_tools import my_tool
-
-__all__ = ["my_tool"]
-```
-
-2. Add the MCP dependency and tool module config in `pyproject.toml`.
+Identical across every HEP-KE MCP server (spec: `_standard/STANDARD.md` in the
+MCPs_servers library; derived from desc_mcp_server). Per-server settings live
+in pyproject.toml:
 
 ```toml
-dependencies = [
-    "mcp[cli]>=1.27,<2",
-]
-
 [tool.mcp-server]
-tool_modules = ["my_science_package"]
+name = "..."                 # FastMCP server name
+skill_prefix = "..."         # list_<p>_skills / load_<p>_skill (/ list_<p>_datasets)
+port = 8000                  # streamable-http default
+hpc = false                  # true: ship dispatch.py and list mcp_server.dispatch last
+tags = ["analysis", "cosmology"]
+instructions_file = "mcp_server/INSTRUCTIONS.md"
+tool_modules = ["tools.meta", "tools.<family>"]
 ```
 
-3. Install the science repo.
-
-```bash
-pip install -e .
-```
-
-4. Connect an agent with one transport.
-
-Use `stdio` for a local MCP server that the agent's MCP client starts for you.
-Do not start the stdio server in a separate terminal. Configure the client with
-the command and arguments to launch:
-
-```json
-{
-  "science": {
-    "transport": "stdio",
-    "command": "python",
-    "args": ["-m", "mcp_server", "--transport", "stdio"]
-  }
-}
-```
-
-Use `streamable-http` when the agent connects to an already running server.
-Start the server in a terminal:
-
-```bash
-python -m mcp_server --transport streamable-http --host 127.0.0.1 --port 8000
-```
-
-Then point the agent at:
-
-```text
-http://127.0.0.1:8000/mcp
-```
+- `server.py`: registers every name in each module's `__all__`; tools run
+  off the event loop serialized by `fn.weight` ("light" default / "heavy"),
+  with MCP progress heartbeats; hosted mode via `MCP_OUTPUT_ROOT`,
+  `MCP_ARTIFACT_URL`, `MCP_PUBLIC=1`; skills/*.md also served as prompts.
+- `dispatch.py` (hpc servers): optional HPC dispatch through the hep-genesis
+  IRI engine (set_dispatch / get_dispatch / auth_status / export_dispatch_pack).
+- `cli.py`: `python -m mcp_server --transport stdio|streamable-http --host --port`.
